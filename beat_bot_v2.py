@@ -36,7 +36,7 @@ REPORTS_TO_HIDE = 3      # жалоб, чтобы скрыть бит
 MAX_STRIKES = 2          # скрытых битов -> автобан
 FLOOD_LIMIT, FLOOD_WINDOW, MUTE_SEC = 12, 10, 60   # >12 действий за 10 сек -> мут на 60 сек
 GENRES = ["Trap", "Drill", "Boom bap", "Lo-fi", "R&B", "Другое"]
-ADMIN_IDS = {int(x) for x in os.getenv("ADMIN_IDS", "").split(",") if x.strip()}
+ADMIN_IDS = {int(x.strip()) for x in os.getenv("ADMIN_IDS", "").split(",") if x.strip().lstrip("-").isdigit()}
 
 router = Router()
 pool: asyncpg.Pool
